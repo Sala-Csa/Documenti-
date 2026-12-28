@@ -1,0 +1,16 @@
+{
+  "id": "./", "name": "Foglio", "short_name": "Foglio", "lang": "it",
+  "description": "Apri un Word, modificalo e salvalo in PDF. Compila e firma i PDF.",
+  "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#1746c7",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } },
+    { "action": "./", "accept": { "application/pdf": [".pdf"] } }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

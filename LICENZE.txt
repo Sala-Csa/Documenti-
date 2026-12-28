@@ -1,0 +1,6 @@
+Componenti inclusi
+docx-editor (Eigenpal), Apache-2.0 - https://github.com/eigenpal/docx-editor
+pdf.js (Mozilla), Apache-2.0 - https://github.com/mozilla/pdf.js
+pdf-lib e fontkit, MIT - https://github.com/Hopding/pdf-lib
+React, ProseMirror, JSZip, MIT
+Font: Liberation, Carlito, Gelasio, Archivo, Dancing Script, Caveat (SIL OFL 1.1); Caladea (Apache-2.0). Versioni ridotte ai soli caratteri necessari.

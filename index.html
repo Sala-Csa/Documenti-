@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foglio</title>
+<meta name="description" content="Apri un file Word, modificalo e salvalo in PDF. Compila e firma i PDF. Tutto sul tuo computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1746c7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone/icona-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="foglio.css">
+</head>
+<body data-vista="casa">
+
+<div id="casa">
+  <header>
+    <h1><img src="icone/icona-192.png" alt="" width="36" height="36">Foglio</h1>
+    <span></span>
+    <button id="installa" class="chiaro" hidden>Installa sul PC</button>
+    <button id="datiBtn" class="chiaro">I miei dati</button>
+  </header>
+  <main>
+    <section class="word" data-zona="docx">
+      <div class="dico"><h2>Word</h2><p>Apri, modifica, esci in PDF.</p>
+        <div class="fila"><button id="apriW" class="pieno">Apri un Word</button><button id="nuovoW" class="linea">Nuovo</button></div></div>
+      <div class="arte" aria-hidden="true"><i class="carta c1"></i><i class="carta c2"><b></b><s></s><s></s><s class="mezza"></s><s></s><s></s><s class="mezza"></s></i></div>
+    </section>
+    <section class="pdf" data-zona="pdf">
+      <div class="dico"><h2>PDF</h2><p>Compila e metti la firma.</p>
+        <div class="fila"><button id="apriP" class="pieno">Apri un PDF</button></div></div>
+      <div class="arte" aria-hidden="true"><i class="carta c2"><b></b><s></s><s class="mezza"></s><svg viewBox="0 0 120 50"><path d="M6 36c10-22 20-34 25-29 6 6-16 34-10 36 7 2 15-26 22-24 5 1-5 19 1 20 6 0 10-16 16-16 5 1-2 13 3 14 8 0 14-10 22-12 9-1 18 6 30 1"/></svg></i></div>
+    </section>
+    <section id="bozza" hidden><div><strong>Hai un lavoro non salvato</strong><span id="bozzaNome"></span></div><button id="bozzaSi" class="blu">Recupera</button><button id="bozzaNo" class="chiaro">Elimina</button></section>
+    <section class="liste">
+      <div><div class="tit"><h3>Ultimo Word scaricato</h3><button id="cartella" class="testo">Collega la cartella</button></div><div id="scaricati"></div></div>
+      <div><div class="tit"><h3>Aperti di recente</h3></div><div id="recenti"></div></div>
+    </section>
+  </main>
+  <footer>I tuoi file restano su questo computer: l'app non li invia da nessuna parte.</footer>
+</div>
+
+<div id="lavoro">
+  <header id="barra">
+    <button id="indietro" class="icona" title="Torna all'inizio" aria-label="Torna all'inizio"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="nome"><strong id="nome"></strong><small id="stato" role="status"></small></div>
+    <div class="solo-word modi" role="group" aria-label="Modalità di modifica"><button id="mSemplice" aria-pressed="true" title="Cambi solo il testo: l'impaginazione resta com'è">Semplice</button><button id="mCompleta" aria-pressed="false" title="Tutti gli strumenti: stili, tabelle, immagini, pagina">Completa</button></div>
+    <span class="spazio"></span>
+    <button id="anteprima" class="chiaro">Anteprima</button>
+    <button id="salvaW" class="chiaro solo-word" title="Ctrl+S">Salva Word</button>
+    <button id="salvaP" class="rosso" title="Ctrl+P">Salva PDF</button>
+  </header>
+  <div id="mini" class="solo-word">
+    <button data-c="annulla" title="Annulla (Ctrl+Z)" aria-label="Annulla"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10H9"/></svg></button>
+    <button data-c="ripeti" title="Ripeti (Ctrl+Y)" aria-label="Ripeti"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 000 10h5"/></svg></button><i></i>
+    <button data-c="grassetto" title="Grassetto (Ctrl+B)" aria-label="Grassetto"><b>G</b></button><button data-c="corsivo" title="Corsivo (Ctrl+I)" aria-label="Corsivo"><em>C</em></button><button data-c="sottolineato" title="Sottolineato (Ctrl+U)" aria-label="Sottolineato"><u>S</u></button><i></i>
+    <button data-c="trova" title="Trova e sostituisci (Ctrl+H)">Trova e sostituisci</button><i></i>
+    <button data-c="meno" title="Riduci" aria-label="Riduci">−</button><span id="zoom">100%</span><button data-c="piu" title="Ingrandisci" aria-label="Ingrandisci">+</button>
+    <span class="spazio"></span><span id="pagine"></span>
+  </div>
+  <div id="strumenti" class="solo-pdf">
+    <button data-a="firma" class="rosso">Firma</button><button data-a="testo">Testo</button><button data-a="data">Data di oggi</button><button data-a="si">✓ Spunta</button><button data-a="no">✗ Croce</button><i></i>
+    <button data-a="meno" title="Più piccolo" aria-label="Più piccolo">A−</button><button data-a="piu" title="Più grande" aria-label="Più grande">A+</button><i></i>
+    <button data-a="cambia">Cambia firma</button><span class="spazio"></span>
+    <label title="Chi riceve il PDF non potrà più modificare i campi"><input type="checkbox" id="blocca" checked>Blocca i campi compilati</label>
+  </div>
+  <div id="avviso" role="status" hidden><span></span><button class="testo">Annulla modifica</button><button class="testo" aria-label="Chiudi">OK</button></div>
+  <div id="editor"></div>
+  <div id="pdf"></div>
+</div>
+
+<div id="prova" hidden role="dialog" aria-modal="true" aria-label="Anteprima del PDF">
+  <header><strong>Anteprima</strong><small id="provaInfo"></small><span class="spazio"></span><button id="provaNo" class="scuro">Torna a modificare</button><button id="provaStampa" class="scuro">Stampa</button><button id="provaSalva" class="rosso">Salva PDF</button></header>
+  <div id="provaPagine"></div>
+</div>
+
+<div id="attesa" hidden><div><span></span><p></p></div></div>
+<div id="toast" role="status" hidden></div>
+<div id="trascina" hidden>Rilascia qui il file</div>
+
+<dialog id="dlgFirma"><h2>La tua firma</h2>
+  <div class="modi"><button type="button" data-modo="disegna">Disegna</button><button type="button" data-modo="scrivi">Scrivi</button><button type="button" data-modo="foto">Da foto</button></div>
+  <div data-vista="disegna"><canvas id="tela"></canvas><button type="button" class="testo" id="telaPulisci">Pulisci</button></div>
+  <div data-vista="scrivi" hidden><input id="firmaTesto" placeholder="Nome e cognome" aria-label="Nome e cognome" autocomplete="off"><div class="stili"><label style="font-family:Firma1"><input type="radio" name="stileFirma" value="Firma1" checked>Elegante</label><label style="font-family:Firma2"><input type="radio" name="stileFirma" value="Firma2">A mano</label></div></div>
+  <div data-vista="foto" hidden><label class="carica">Scegli la foto<input type="file" id="firmaFoto" accept="image/*"></label><p>Inchiostro scuro su foglio bianco: lo sfondo viene tolto da solo.</p><img id="fotoEsito" alt="La tua firma" hidden></div>
+  <p id="firmaErr" class="err" role="alert"></p>
+  <label class="riga"><input type="checkbox" id="firmaRicorda" checked>Ricorda la firma su questo computer</label>
+  <p class="nota">È l'immagine della tua firma, non una firma digitale o SPID/CIE.</p>
+  <div class="fila fine"><button type="button" id="firmaNo" class="chiaro">Annulla</button><button type="button" id="firmaOk" class="rosso">Usa la firma</button></div>
+</dialog>
+<dialog id="dlg"><h2></h2><div class="testo-dlg"></div><div class="fila fine"></div></dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
